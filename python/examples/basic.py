@@ -10,10 +10,14 @@ from _common import dump_joints, dump_solutions, irb2400_10
 def main() -> None:
     # The Rust example uses radians directly. The Python wrapper defaults to
     # degrees, which is usually friendlier for scripts and UI work.
+    # Rust 示例直接使用弧度。Python 封装默认使用度，
+    # 这对脚本和界面开发通常更友好。
     robot = Robot(irb2400_10(), degrees=True)
 
     # J5 is exactly zero here, so this pose is singular. Plain inverse() can
     # lose one equivalent solution because J4/J6 become coupled at the singularity.
+    # 此处 J5 恰好为零，因此该位姿是奇异的。普通 inverse() 可能
+    # 丢失一个等价解，因为在奇异位形处 J4/J6 会耦合在一起。
     joints = (0.0, 5.7296, 11.4592, 17.1887, 0.0, 28.6479)
     print("\nInitial joints with singularity J5 = 0:")
     dump_joints(joints)

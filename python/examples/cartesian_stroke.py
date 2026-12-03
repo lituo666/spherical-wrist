@@ -50,6 +50,8 @@ def describe_flags(flags: int) -> str:
 def main() -> None:
     # FirstCollisionOnly is enough for path planning and saves work while the
     # planner samples and validates many intermediate states.
+    # 对路径规划而言 FirstCollisionOnly 就足够了，还能在规划器采样并校验
+    # 大量中间状态时节省计算。
     robot = create_rx160_robot(
         first_collision_only=True,
         flag_mesh="flag.stl",
@@ -58,6 +60,8 @@ def main() -> None:
     def pose(joints):
         # The Rust example defines land/step/park poses through known joint
         # configurations to keep the example reproducible.
+        # Rust 示例通过已知的关节构型来定义 land/step/park 位姿，
+        # 以保证示例可复现。
         return robot.forward(joints)
 
     def tcp_pose(
@@ -74,16 +78,21 @@ def main() -> None:
         )
 
     # Initial position of the robot
+    # 机器人的初始位置
     start = (20, 50.0, 90, 180, -40, 122)
     # The planner will safely move from "start" to "land"
     # "land" is normally where the tool is activated, so there is a special flag
     # "landing" is present in movement between landing pose and stroke (tool warming up)
+    # 规划器会从 "start" 安全地移动到 "land"
+    # "land" 通常就是工具被激活的位置，因此有专门的标志
+    # 降落位姿与描绘段之间的运动带有 "landing" 标志（工具预热）
     land = tcp_pose(1.50, 0.0, 1.6, 0)
     yy = 0.0
     xx = 0.0
     zz = 90
     steps = [
         # The actual stroke. This path is rectangle box.
+        # 实际的描绘段。该路径是一个矩形框。
         tcp_pose(1.50, 0.0, 1.7, -zz, yy, xx),
         tcp_pose(1.00, 0.0, 1.7, -zz, yy, xx),
         tcp_pose(1.00, 1.15, 1.7, -zz, yy, xx),
@@ -97,6 +106,7 @@ def main() -> None:
         tcp_pose(1.50, 0.0, 2.0, zz, -yy, -xx),
 
         # Top rectangle: 0.05 m inset on each side, 0.10 m above the middle one.
+        # 最上方的矩形：每边内缩 0.05 m，比中间那个高 0.10 m。
         tcp_pose(1.45, 0.05, 2.1, -zz, yy, xx),
         tcp_pose(1.05, 0.05, 2.1, -zz, yy, xx),
         tcp_pose(1.05, 1.10, 2.1, -zz, yy, xx),
@@ -104,6 +114,7 @@ def main() -> None:
         tcp_pose(1.45, 0.05, 2.1, -zz, yy, xx),
     ]
     # "Post last" position with special flag to deactivate the tool
+    # 带有专用标志的 "Post last" 位置，用于停用工具
     park = land
 
     planner = CartesianPlanner(

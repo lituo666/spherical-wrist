@@ -14,6 +14,8 @@ def main() -> None:
     # This is the original, canonical program. In a real cell these joint
     # positions might be taught once against a fixture, pallet, or workpiece at
     # a nominal location.
+    # 这是原始的规范程序。在真实工位中，这些关节位置可能是在名义位置上
+    # 针对夹具、托盘或工件示教一次的。
     canonical_program_rad = np.array(
         [
             [0.0, 0.11, 0.22, 0.30, 0.10, 0.50],
@@ -29,6 +31,10 @@ def main() -> None:
     # transport frame: source/original trajectory points -> target/measured
     # points. The frame may include uniform scale in addition to rotation and
     # translation.
+    # 对应点是原始程序与所需目标配置之间的相互对应点。
+    # 三对不共线的对应点定义传输坐标系：
+    # 源/原始轨迹点 -> 目标/实测点。该坐标系除旋转与平移外，
+    # 还可以包含均匀缩放。
     original_tie_points = np.array(
         [robot.forward(joints).translation for joints in canonical_program],
         dtype=np.float64,
@@ -37,6 +43,8 @@ def main() -> None:
     # Simulate the workpiece being moved, slightly rotated, and uniformly scaled
     # around the first tie point. In production these target tie points would be
     # measured or provided by calibration.
+    # 模拟工件被移动、略微旋转，并以第一个对应点为中心做均匀缩放。
+    # 在生产环境中，这些目标对应点会通过测量或标定获得。
     target_rotation = Rotation.from_euler("z", 5.0, degrees=True)
     target_shift = np.array([0.011, 0.022, 0.033])
     target_scale = 1.02

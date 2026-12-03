@@ -8,15 +8,21 @@ from _common import dump_solutions, irb2400_10
 def main() -> None:
     # Create a robot with the same built-in parameter set used in the Rust
     # README example. Plain Robot has kinematics only; no collision checks.
+    # 使用与 Rust README 示例相同的内置参数集创建机器人。
+    # 纯 Robot 只包含运动学，不含碰撞检查。
     robot = Robot(irb2400_10(), degrees=True)
 
     # The Rust example passes radians. Python scripts normally use degrees, so
     # these are the degree equivalents of [0.0, 0.1, 0.2, 0.3, 0.0, 0.5].
+    # Rust 示例传入的是弧度。Python 脚本通常使用度，
+    # 因此这里是 [0.0, 0.1, 0.2, 0.3, 0.0, 0.5] 的等值度数。
     joints = (0.0, 5.7296, 11.4592, 17.1887, 0.0, 28.6479)
     pose = robot.forward(joints)
 
     # The continuing variant uses a previous position to sort the IK solutions
     # and to resolve wrist singularities consistently.
+    # continuing 变体使用上一位置对逆运动学解排序，
+    # 并一致地处理腕部奇异位形。
     when_continuing_from = (0.0, 6.3025, 12.6051, 17.1887, 5.7296, 28.6479)
     solutions = robot.inverse_continuing(pose, when_continuing_from)
 

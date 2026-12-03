@@ -9,6 +9,9 @@ def main() -> None:
     # The limits match the Rust example:
     # [-0.1, 0, 0, 0, -pi, -pi] .. [pi, pi, 2pi, pi, pi, pi].
     # Here they are expressed in degrees, which is the Python wrapper default.
+    # 这些限制与 Rust 示例一致：
+    # [-0.1, 0, 0, 0, -pi, -pi] .. [pi, pi, 2pi, pi, pi, pi]。
+    # 这里用度表示，因为这是 Python 封装的默认单位。
     lower = (-5.7296, 0.0, 0.0, 0.0, -180.0, -180.0)
     upper = (180.0, 180.0, 360.0, 180.0, 180.0, 180.0)
 

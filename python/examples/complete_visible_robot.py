@@ -16,6 +16,9 @@ def main() -> None:
     # This builds the same complete RX160 used in the Rust example: six joint
     # meshes, a base mesh, a tool mesh, four static environment meshes, joint
     # constraints, and safety distances for self/environment collision checks.
+    # 这里构建与 Rust 示例相同的完整 RX160：六个关节网格、一个底座网格、
+    # 一个工具网格、四个静态环境网格、关节约束，以及用于自身/环境
+    # 碰撞检查的安全距离。
     robot = create_rx160_robot()
 
     pose = translation(0.0, 0.0, 1.5)

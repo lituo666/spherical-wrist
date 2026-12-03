@@ -24,9 +24,11 @@ def travel_distance(initial_pose, modified_pose) -> float:
 
 def main() -> None:
     # Robot without parallelogram coupling.
+    # 不带平行四边形耦合的机器人。
     robot_no_parallelogram = Robot(irb2400_10(), degrees=True)
 
     # Robot with joint 2 driving joint 3 through a parallelogram relation.
+    # 由关节 2 通过平行四边形关系驱动关节 3 的机器人。
     robot_with_parallelogram = Robot(
         irb2400_10(),
         degrees=True,

@@ -39,6 +39,8 @@ def main() -> None:
     # The RRT planner samples random joint configurations from the robot's
     # constraints and rejects configurations that collide with the shaped robot
     # or its environment.
+    # RRT 规划器从机器人的约束中采样随机关节构型，
+    # 并排除与带形状机器人或其环境发生碰撞的构型。
     robot = create_rx160_robot()
 
     tough_start = (-120.0, -90.0, -92.51, 18.42, 82.23, 189.35)
